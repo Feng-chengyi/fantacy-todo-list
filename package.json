@@ -1,9 +1,9 @@
 {
   "name": "fantacy-todo-list",
   "version": "3.2.0",
-  "description": "Fantacy Todo List — 桌面日历待办清单 + 2D 桌宠陪伴",
+  "description": "Fantacy Todo List — Windows 桌面日历待办清单 + 2D 桌宠陪伴，本地数据、无广告无遥测",
   "main": "./out/main/index.js",
-  "author": "Fantacy Team",
+  "author": "Feng-chengyi",
   "license": "MIT",
   "private": true,
   "scripts": {
@@ -44,5 +44,16 @@
     "typescript": "^5.5.4",
     "vite": "^5.3.4",
     "vitest": "^2.0.5"
+  },
+  "homepage": "https://github.com/Feng-chengyi/fantacy-todo-list#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Feng-chengyi/fantacy-todo-list.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Feng-chengyi/fantacy-todo-list/issues"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
