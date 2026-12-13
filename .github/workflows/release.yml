@@ -1,0 +1,67 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v3.2.0)"
+        required: true
+        default: "v3.2.0"
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Use official npm registry in CI
+        shell: bash
+        run: |
+          printf 'registry=https://registry.npmjs.org/\n' > .npmrc
+          sed -i '/^electronDownload:/,$d' electron-builder.yml
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build:win
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fantacy-todo-list-windows
+          path: dist/*.exe
+          if-no-files-found: error
+      - name: Create GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          cat > release-notes.md <<'NOTES'
+          ## Fantacy Todo List v3.2.0
+
+          Windows 桌面日历待办应用，内置 2D 桌宠陪伴。
+
+          ### 功能概要
+          - 月历视图管理待办，支持重复任务、待办集、时间轴与年度回顾
+          - 桌面 2D 桌宠陪伴与提醒
+          - 多种主题（含日落主题）
+
+          ### 隐私
+          所有数据保存在本地（%APPDATA%），无广告、无遥测、无第三方上报。卸载时不删除用户数据。
+
+          ### 安装说明
+          下载下方 `.exe` 安装包运行即可。安装包未做代码签名，Windows SmartScreen 可能弹出「Windows 已保护你的电脑」提示，点击「更多信息」→「仍要运行」即可继续安装。
+          NOTES
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.exe --clobber
+            gh release edit "$TAG" --notes-file release-notes.md
+          else
+            gh release create "$TAG" dist/*.exe --title "Fantacy Todo List $TAG" --notes-file release-notes.md
+          fi
