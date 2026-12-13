@@ -4,7 +4,15 @@
 
 所有数据都保存在你自己的电脑上：无需注册账号，没有云端同步，没有广告，没有遥测。断网也能完整使用，卸载应用也不会删除你的数据。
 
-> 截图待补充：欢迎在 Issue 中分享你的使用截图。
+## 下载
+
+[下载 Windows 安装包（v3.2.0）](https://github.com/Feng-chengyi/fantacy-todo-list/releases/tag/v3.2.0) — 安装包未做代码签名，SmartScreen 提示时点击「更多信息」→「仍要运行」即可。
+
+## 界面
+
+![主界面（示例数据）](docs/screenshots/main.png)
+
+![时间轴（示例数据）](docs/screenshots/timeline.png)
 
 ## 功能
 
