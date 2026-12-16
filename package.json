@@ -43,7 +43,7 @@
     "tailwindcss": "^3.4.7",
     "typescript": "^5.5.4",
     "vite": "^5.3.4",
-    "vitest": "^2.0.5"
+    "vitest": "^5.1.2"
   },
   "homepage": "https://github.com/Feng-chengyi/fantacy-todo-list#readme",
   "repository": {
